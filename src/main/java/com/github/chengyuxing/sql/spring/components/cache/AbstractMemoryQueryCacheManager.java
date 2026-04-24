@@ -32,17 +32,17 @@ public abstract class AbstractMemoryQueryCacheManager implements QueryCacheManag
             .maximumSize(1000)
             .expireAfter(new Expiry<String, CacheEntry>() {
                 @Override
-                public long expireAfterCreate(String key, CacheEntry value, long currentTime) {
+                public long expireAfterCreate(@NotNull String key, @NotNull CacheEntry value, long currentTime) {
                     return TimeUnit.MILLISECONDS.toNanos(value.hardExpireAt);
                 }
 
                 @Override
-                public long expireAfterUpdate(String key, CacheEntry value, long currentTime, @NonNegative long currentDuration) {
+                public long expireAfterUpdate(@NotNull String key, @NotNull CacheEntry value, long currentTime, @NonNegative long currentDuration) {
                     return currentDuration;
                 }
 
                 @Override
-                public long expireAfterRead(String key, CacheEntry value, long currentTime, @NonNegative long currentDuration) {
+                public long expireAfterRead(@NotNull String key, @NotNull CacheEntry value, long currentTime, @NonNegative long currentDuration) {
                     return currentDuration;
                 }
             })
